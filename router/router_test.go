@@ -11,26 +11,26 @@ import (
 	"github.com/hunterdishner/goreact/config"
 )
 
-type stubDB struct {
+type stubHealth struct {
 	pingErr error
 }
 
-func (s stubDB) Ping(_ context.Context) error {
+func (s stubHealth) Ping(_ context.Context) error {
 	return s.pingErr
 }
 
-func testRouter(db database) *Router {
+func testRouter(health healthChecker) *Router {
 	return &Router{
 		config: &config.Config{
 			AppPort:     "9000",
 			CORSOrigins: "http://localhost:5000",
 		},
-		db: db,
+		health: health,
 	}
 }
 
 func TestHandleHealthzReturnsOK(t *testing.T) {
-	r := testRouter(stubDB{})
+	r := testRouter(stubHealth{})
 	req := httptest.NewRequest(http.MethodGet, "/healthz", nil)
 	rec := httptest.NewRecorder()
 
@@ -50,7 +50,7 @@ func TestHandleHealthzReturnsOK(t *testing.T) {
 }
 
 func TestHandleReadyzReturnsReadyWhenDatabasePings(t *testing.T) {
-	r := testRouter(stubDB{})
+	r := testRouter(stubHealth{})
 	req := httptest.NewRequest(http.MethodGet, "/readyz", nil)
 	rec := httptest.NewRecorder()
 
@@ -62,7 +62,7 @@ func TestHandleReadyzReturnsReadyWhenDatabasePings(t *testing.T) {
 }
 
 func TestHandleReadyzReturnsNotReadyWhenDatabaseFails(t *testing.T) {
-	r := testRouter(stubDB{pingErr: errors.New("db down")})
+	r := testRouter(stubHealth{pingErr: errors.New("db down")})
 	req := httptest.NewRequest(http.MethodGet, "/readyz", nil)
 	rec := httptest.NewRecorder()
 
