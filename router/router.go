@@ -3,6 +3,7 @@ package router
 import (
 	"context"
 	"fmt"
+	"log"
 	"net/http"
 	"time"
 
@@ -11,29 +12,30 @@ import (
 	"github.com/go-chi/cors"
 	"github.com/hunterdishner/goreact/config"
 	"github.com/hunterdishner/goreact/db"
+	"github.com/hunterdishner/goreact/services"
 )
-
-type database interface {
-	Ping(ctx context.Context) error
-}
 
 // Router serves HTTP routes for goreact.
 type Router struct {
-	chiRouter *chi.Mux
-	port      string
-	config    *config.Config
-	db        database
+	chiRouter      *chi.Mux
+	port           string
+	config         *config.Config
+	db             *db.DB
+	health         healthChecker
+	emailWorkflows *services.EmailWorkflows
 }
 
 // New builds the chi router with health endpoints and baseline middleware.
-func New(cfg *config.Config, dbConn *db.DB) *Router {
+func New(cfg *config.Config, dbConn *db.DB, emailWorkflows *services.EmailWorkflows) *Router {
 	r := chi.NewRouter()
 
 	router := &Router{
-		chiRouter: r,
-		port:      cfg.AppPort,
-		config:    cfg,
-		db:        dbConn,
+		chiRouter:      r,
+		port:           cfg.AppPort,
+		config:         cfg,
+		db:             dbConn,
+		health:         dbConn,
+		emailWorkflows: emailWorkflows,
 	}
 
 	r.Use(middleware.Logger)
@@ -46,6 +48,8 @@ func New(cfg *config.Config, dbConn *db.DB) *Router {
 		AllowCredentials: true,
 	}))
 	r.Use(router.securityHeaders)
+	r.Use(router.csrfProtection)
+	r.Use(router.csrfTokenHeader)
 	router.registerRoutes()
 
 	return router
@@ -54,6 +58,19 @@ func New(cfg *config.Config, dbConn *db.DB) *Router {
 func (r *Router) registerRoutes() {
 	r.chiRouter.Get("/healthz", r.handleHealthz)
 	r.chiRouter.Get("/readyz", r.handleReadyz)
+
+	r.chiRouter.Get("/auth/csrf-token", r.handleCSRFToken)
+	r.chiRouter.Get("/auth/status", r.handleAuthStatus)
+	r.chiRouter.Post("/auth/logout", r.handleAuthLogout)
+	r.chiRouter.Get("/auth/google", r.handleGoogleAuthStart)
+	r.chiRouter.Get("/auth/google/callback", r.handleGoogleAuthCallback)
+	r.chiRouter.Post("/auth/magic-link", r.handleMagicLinkRequest)
+	r.chiRouter.Get("/auth/magic-link/verify", r.handleMagicLinkVerify)
+
+	r.chiRouter.Group(func(chiRouter chi.Router) {
+		chiRouter.Use(r.requireAuth)
+		chiRouter.Get("/api/me", r.handleMe)
+	})
 }
 
 // Handler returns the root HTTP handler.
@@ -63,6 +80,8 @@ func (r *Router) Handler() http.Handler {
 
 // Start listens on APP_PORT until the server stops.
 func (r *Router) Start() error {
+	go r.cleanupExpiredSessions()
+
 	fmt.Printf("goreact API listening on :%s\n", r.port)
 	server := &http.Server{
 		Addr:              ":" + r.port,
@@ -73,4 +92,20 @@ func (r *Router) Start() error {
 		IdleTimeout:       120 * time.Second,
 	}
 	return server.ListenAndServe()
+}
+
+func (r *Router) cleanupExpiredSessions() {
+	ticker := time.NewTicker(1 * time.Hour)
+	defer ticker.Stop()
+	for range ticker.C {
+		ctx := context.Background()
+		if err := r.db.DeleteExpiredSessions(ctx); err != nil {
+			log.Printf("session cleanup error: %v", err)
+		}
+		if n, err := r.db.DeleteExpiredMagicLinkTokens(ctx); err != nil {
+			log.Printf("magic link token cleanup error: %v", err)
+		} else if n > 0 {
+			log.Printf("magic link token cleanup: deleted %d row(s)", n)
+		}
+	}
 }
