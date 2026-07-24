@@ -6,8 +6,8 @@ Thin Go + React SaaS starter for [goreact.com](https://goreact.com) (placeholder
 
 | Layer | Choice |
 |-------|--------|
-| API | Go, [chi](https://github.com/go-chi/chi) router |
-| UI | React + Vite + TypeScript (`frontend/`) |
+| API | Go 1.26+, [chi](https://github.com/go-chi/chi) router |
+| UI | React 19 + Vite + TypeScript (`frontend/`) |
 | Database | PostgreSQL + [golang-migrate](https://github.com/golang-migrate/migrate) |
 | Auth | Google OAuth + magic link (Resend) |
 | Billing | Stripe Checkout + Customer Portal |
