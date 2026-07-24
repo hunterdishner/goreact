@@ -1,6 +1,12 @@
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { apiFetch, googleSignInURL } from "../lib/api";
+import {
+  API_UNAVAILABLE_MSG,
+  apiFetch,
+  googleSignInURL,
+  isNetworkError,
+  readApiError,
+} from "../lib/api";
 import { BRAND_DOMAIN, BRAND_NAME } from "../lib/brand";
 import { BrandWordmark } from "../components/BrandWordmark";
 
@@ -18,17 +24,24 @@ export function LoginPage() {
     setSubmitting(true);
     setFormError(null);
     try {
-      const res = await apiFetch("/api/auth/magic-link", {
+      const res = await apiFetch("/auth/magic-link", {
         method: "POST",
         body: JSON.stringify({ email, next }),
       });
       if (!res.ok) {
-        const data = (await res.json().catch(() => null)) as { error?: string } | null;
-        throw new Error(data?.error ?? "Could not send magic link");
+        throw new Error(
+          await readApiError(res, "Could not send magic link"),
+        );
       }
       setSent(true);
     } catch (err) {
-      setFormError(err instanceof Error ? err.message : "Something went wrong");
+      if (isNetworkError(err)) {
+        setFormError(API_UNAVAILABLE_MSG);
+      } else {
+        setFormError(
+          err instanceof Error ? err.message : "Something went wrong",
+        );
+      }
     } finally {
       setSubmitting(false);
     }
@@ -99,10 +112,6 @@ export function LoginPage() {
               </form>
             </div>
           )}
-
-          <p className="mt-6 text-center text-xs text-text-muted">
-            Auth flows require the Go API. This page is a shell stub.
-          </p>
         </div>
       </div>
     </div>
