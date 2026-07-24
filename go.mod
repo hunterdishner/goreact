@@ -10,6 +10,7 @@ require (
 	github.com/jackc/pgx/v5 v5.8.0
 	github.com/resend/resend-go/v3 v3.4.0
 	github.com/sethvargo/go-envconfig v1.3.0
+	github.com/stripe/stripe-go/v82 v82.5.1
 	golang.org/x/oauth2 v0.36.0
 )
 

@@ -58,7 +58,15 @@ func (r *Router) csrfProtection(next http.Handler) http.Handler {
 		})),
 	)
 
-	return csrfMiddleware(next)
+	protected := csrfMiddleware(next)
+
+	return http.HandlerFunc(func(w http.ResponseWriter, req *http.Request) {
+		if req.URL.Path == "/stripe/webhook" {
+			next.ServeHTTP(w, req)
+			return
+		}
+		protected.ServeHTTP(w, req)
+	})
 }
 
 func (r *Router) csrfTokenHeader(next http.Handler) http.Handler {
