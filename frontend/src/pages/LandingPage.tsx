@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { PricingPlaceholder } from "../components/PricingPlaceholder";
+import { PricingSection } from "../components/PricingSection";
 import { BRAND_DOMAIN, BRAND_NAME } from "../lib/brand";
 
 export function LandingPage() {
@@ -53,7 +53,7 @@ export function LandingPage() {
 
       <section className="border-t border-border py-16">
         <div className="mx-auto max-w-5xl px-4">
-          <PricingPlaceholder mode="marketing" />
+          <PricingSection mode="marketing" />
         </div>
       </section>
     </div>

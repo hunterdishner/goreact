@@ -35,6 +35,10 @@ export default defineConfig(({ mode }) => {
           target: apiTarget,
           changeOrigin: true,
         },
+        "/stripe": {
+          target: apiTarget,
+          changeOrigin: true,
+        },
       },
     },
   };
