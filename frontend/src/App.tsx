@@ -6,11 +6,14 @@ import { GuestOnly } from "./components/RedirectIfAuthenticated";
 import { MarketingLayout } from "./components/MarketingLayout";
 import { RedirectIfAuthenticated } from "./components/RedirectIfAuthenticated";
 import { RequireAuth } from "./components/RequireAuth";
+import { RequireSubscription } from "./components/RequireSubscription";
 import { DashboardPage } from "./pages/DashboardPage";
 import { LandingPage } from "./pages/LandingPage";
 import { LoginPage } from "./pages/LoginPage";
+import { PrivacyPolicyPage } from "./pages/PrivacyPolicyPage";
 import { ProfilePage } from "./pages/ProfilePage";
 import { SubscriptionPage } from "./pages/SubscriptionPage";
+import { TermsOfUsePage } from "./pages/TermsOfUsePage";
 
 export default function App() {
   return (
@@ -27,6 +30,8 @@ export default function App() {
                   </RedirectIfAuthenticated>
                 }
               />
+              <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+              <Route path="/terms-of-use" element={<TermsOfUsePage />} />
             </Route>
             <Route
               path="/login"
@@ -45,7 +50,14 @@ export default function App() {
             >
               <Route path="/profile" element={<ProfilePage />} />
               <Route path="/subscription" element={<SubscriptionPage />} />
-              <Route path="/dashboard" element={<DashboardPage />} />
+              <Route
+                path="/dashboard"
+                element={
+                  <RequireSubscription>
+                    <DashboardPage />
+                  </RequireSubscription>
+                }
+              />
             </Route>
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
