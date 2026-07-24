@@ -1,16 +1,14 @@
 # goreact
 
-**Layout prototype** for [issue #7](https://github.com/hunterdishner/goreact/issues/7): a thin Go + React SaaS starter targeting [goreact.com](https://goreact.com) (placeholder brand).
+Thin Go + React SaaS starter for [goreact.com](https://goreact.com) (placeholder brand). Ships auth (Google OAuth + magic link), Stripe billing, PostgreSQL, optional object storage, and DigitalOcean App Platform deploy scaffolding.
 
-This branch is structure and placeholders only — not a working auth/billing stack yet. Use it to review folder layout before implementation PRs land.
-
-## Stack (planned)
+## Stack
 
 | Layer | Choice |
 |-------|--------|
-| API | Go, chi router |
-| UI | React + Vite (`frontend/`) |
-| Database | PostgreSQL + golang-migrate |
+| API | Go, [chi](https://github.com/go-chi/chi) router |
+| UI | React + Vite + TypeScript (`frontend/`) |
+| Database | PostgreSQL + [golang-migrate](https://github.com/golang-migrate/migrate) |
 | Auth | Google OAuth + magic link (Resend) |
 | Billing | Stripe Checkout + Customer Portal |
 | Hosting | DigitalOcean App Platform |
@@ -18,32 +16,40 @@ This branch is structure and placeholders only — not a working auth/billing st
 ## Repo layout
 
 ```
-├── main.go              # API entry (stub)
-├── app/                 # Dependency wiring
+├── main.go              # API entry
+├── app/                 # Dependency wiring and server lifecycle
 ├── config/              # Env config struct
-├── router/              # HTTP routes (chi)
-├── db/                  # PostgreSQL + migrations (db/schema/)
+├── router/              # HTTP routes (auth, API, Stripe, static SPA)
+├── db/                  # PostgreSQL access + migrations (db/schema/)
+├── services/            # Domain services (email workflows)
 ├── services/email/      # Resend integration
-├── services/spaces/     # Optional S3-compatible storage
+├── services/spaces/     # Optional S3-compatible storage (DigitalOcean Spaces)
 ├── cmd/migrate/         # Migration runner
-├── frontend/            # Vite React app (not gui/)
-├── scripts/             # DO deploy setup/deploy
-├── .do/                 # App Platform template
-└── docs/                # Deployment notes + ADR index
+├── frontend/            # Vite React app
+├── scripts/             # DO deploy setup and deploy helpers
+├── .do/                 # App Platform template (app.template.yaml)
+├── Procfile             # overmind processes (migrate, frontend, api, stripe)
+└── docs/                # Deployment notes, env guide, ADRs
 ```
 
-## Local development (planned)
+## Local development
 
-Prerequisites: `git`, `go`, `node`/`npm`, `air`, `overmind`, `postgresql`, `direnv`, optional `stripe` CLI.
+Prerequisites: `git`, `go`, `node`/`npm`, `air`, `overmind`, `postgresql`, `direnv`, and the [Stripe CLI](https://stripe.com/docs/stripe-cli) for webhook forwarding.
 
 ```bash
 git clone https://github.com/hunterdishner/goreact.git
 cd goreact
 cp .envrc.template .envrc   # fill placeholders, then: direnv allow
-overmind s                  # Procfile: migrate, frontend, api, stripe
+overmind s                  # Procfile: migrate, frontend, api, stripe listen
 ```
 
 Default ports: API `9000`, UI `5000`.
+
+`overmind` starts migrations via `go run ./cmd/migrate` before the API. To run migrations manually:
+
+```bash
+go run ./cmd/migrate
+```
 
 ### Production-like local check
 
@@ -56,31 +62,26 @@ go run .
 
 ## Environment
 
-Copy `.envrc.template` → `.envrc` for local dev (direnv). For DigitalOcean setup, also maintain a `.env` file — see `docs/DEPLOYMENT.md`.
+- **Local dev:** copy `.envrc.template` → `.envrc`, fill values, then `direnv allow`.
+- **Placeholder names:** `.env.example`
+- **Boot contract:** [docs/ENV.md](docs/ENV.md) and [ADR 0001](docs/adr/0001-env-placeholder-contract.md)
+- **Production deploy:** maintain a `.env` for `scripts/setup-deploy.mjs` — see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)
 
-Placeholder variable names live in `.env.example`. Full contract is documented in ADR 0001 (sibling PR).
-
-## Deploy (planned)
+## Deploy
 
 ```bash
-node scripts/setup-deploy.mjs   # generates gitignored app.yaml
-node scripts/deploy.mjs         # doctl create/update
+node scripts/setup-deploy.mjs   # reads .env, writes gitignored app.yaml from .do/app.template.yaml
+node scripts/deploy.mjs         # doctl apps create or apps update
 ```
 
-Release publishes trigger `.github/workflows/deploy-digitalocean.yml`.
+Publishing a GitHub release triggers [.github/workflows/deploy-digitalocean.yml](.github/workflows/deploy-digitalocean.yml) (requires `DIGITALOCEAN_ACCESS_TOKEN` and `DIGITALOCEAN_APP_NAME`).
 
-## What is intentionally missing
+Full checklist: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
-- OpenRouter / AI endpoints
-- Product domain from reference repos (goangular cake demo, simulatedmedia embeds)
-- Orgs / teams
-- ADRs 0001–0003 (owned by sibling PRs — see `docs/adr/README.md`)
-- Real migrations, auth handlers, and React pages
+## Architecture decisions
 
-## Research
+See the [ADR index](docs/adr/README.md):
 
-Wayfinder research notes (not committed here by default) informed this layout:
-
-- `docs/wayfinder/research-goangular-saas-surface.md`
-- `docs/wayfinder/research-goangular-deploy-scaffolding.md`
-- `docs/wayfinder/research-simulatedmedia-frontend-shell.md`
+- [0001 — Env placeholder contract](docs/adr/0001-env-placeholder-contract.md)
+- [0002 — Storage no-op when env unset](docs/adr/0002-storage-noop-contract.md)
+- [0003 — Billing UI amounts from Stripe API](docs/adr/0003-billing-ui-amounts.md)
