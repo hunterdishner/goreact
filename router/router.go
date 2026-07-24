@@ -13,6 +13,7 @@ import (
 	"github.com/hunterdishner/goreact/config"
 	"github.com/hunterdishner/goreact/db"
 	"github.com/hunterdishner/goreact/services"
+	"github.com/stripe/stripe-go/v82"
 )
 
 // Router serves HTTP routes for goreact.
@@ -23,11 +24,14 @@ type Router struct {
 	db             *db.DB
 	health         healthChecker
 	emailWorkflows *services.EmailWorkflows
+	stripePrices   *stripePriceCache
 }
 
 // New builds the chi router with health endpoints and baseline middleware.
 func New(cfg *config.Config, dbConn *db.DB, emailWorkflows *services.EmailWorkflows) *Router {
 	r := chi.NewRouter()
+
+	stripe.Key = cfg.StripeSecretKey
 
 	router := &Router{
 		chiRouter:      r,
@@ -36,6 +40,7 @@ func New(cfg *config.Config, dbConn *db.DB, emailWorkflows *services.EmailWorkfl
 		db:             dbConn,
 		health:         dbConn,
 		emailWorkflows: emailWorkflows,
+		stripePrices:   newStripePriceCache(cfg, defaultStripePriceCacheTTL),
 	}
 
 	r.Use(middleware.Logger)
@@ -70,7 +75,14 @@ func (r *Router) registerRoutes() {
 	r.chiRouter.Group(func(chiRouter chi.Router) {
 		chiRouter.Use(r.requireAuth)
 		chiRouter.Get("/api/me", r.handleMe)
+		chiRouter.Post("/stripe/create-checkout-session", r.handleCreateCheckoutSession)
+		chiRouter.Post("/stripe/create-portal-session", r.handleCreatePortalSession)
+		chiRouter.Post("/stripe/sync-subscription", r.handleSyncSubscription)
+		chiRouter.Get("/stripe/subscription-status", r.handleSubscriptionStatus)
 	})
+
+	r.chiRouter.Get("/stripe/config", r.handleStripeConfig)
+	r.chiRouter.Post("/stripe/webhook", r.handleStripeWebhook)
 }
 
 // Handler returns the root HTTP handler.
