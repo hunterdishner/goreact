@@ -1,11 +1,14 @@
 package app
 
 import (
+	"log"
+
 	"github.com/hunterdishner/goreact/config"
 	"github.com/hunterdishner/goreact/db"
 	"github.com/hunterdishner/goreact/router"
 	"github.com/hunterdishner/goreact/services"
 	"github.com/hunterdishner/goreact/services/email"
+	"github.com/hunterdishner/goreact/services/spaces"
 )
 
 // App holds wired dependencies for the goreact API server.
@@ -28,12 +31,20 @@ func New(cfg *config.Config, database *db.DB) *App {
 
 	emailWorkflows := services.NewEmailWorkflows(emailService)
 
+	spClient, err := spaces.New(cfg)
+	if err != nil {
+		log.Fatalf("spaces client: %v", err)
+	}
+	if spClient == nil {
+		log.Println("storage: disabled (SPACES_* not fully set)")
+	}
+
 	return &App{
 		Config:         cfg,
 		DB:             database,
 		EmailService:   emailService,
 		EmailWorkflows: emailWorkflows,
-		Router:         router.New(cfg, database, emailWorkflows),
+		Router:         router.New(cfg, database, emailWorkflows, spClient),
 	}
 }
 

@@ -13,6 +13,7 @@ import (
 	"github.com/hunterdishner/goreact/config"
 	"github.com/hunterdishner/goreact/db"
 	"github.com/hunterdishner/goreact/services"
+	"github.com/hunterdishner/goreact/services/spaces"
 	"github.com/stripe/stripe-go/v82"
 )
 
@@ -25,10 +26,11 @@ type Router struct {
 	health         healthChecker
 	emailWorkflows *services.EmailWorkflows
 	stripePrices   *stripePriceCache
+	spaces         *spaces.Client
 }
 
 // New builds the chi router with health endpoints and baseline middleware.
-func New(cfg *config.Config, dbConn *db.DB, emailWorkflows *services.EmailWorkflows) *Router {
+func New(cfg *config.Config, dbConn *db.DB, emailWorkflows *services.EmailWorkflows, sp *spaces.Client) *Router {
 	r := chi.NewRouter()
 
 	stripe.Key = cfg.StripeSecretKey
@@ -41,6 +43,7 @@ func New(cfg *config.Config, dbConn *db.DB, emailWorkflows *services.EmailWorkfl
 		health:         dbConn,
 		emailWorkflows: emailWorkflows,
 		stripePrices:   newStripePriceCache(cfg, defaultStripePriceCacheTTL),
+		spaces:         sp,
 	}
 
 	r.Use(middleware.Logger)
@@ -79,6 +82,8 @@ func (r *Router) registerRoutes() {
 		chiRouter.Post("/stripe/create-portal-session", r.handleCreatePortalSession)
 		chiRouter.Post("/stripe/sync-subscription", r.handleSyncSubscription)
 		chiRouter.Get("/stripe/subscription-status", r.handleSubscriptionStatus)
+		chiRouter.Post("/api/storage/presign-put", r.handleStoragePresignPut)
+		chiRouter.Get("/api/storage/get-url", r.handleStorageGetURL)
 	})
 
 	r.chiRouter.Get("/stripe/config", r.handleStripeConfig)
