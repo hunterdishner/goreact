@@ -113,6 +113,18 @@ export function LoginPage() {
             </div>
           )}
         </div>
+
+        <p className="mt-6 text-center text-xs text-text-muted">
+          By signing in, you agree to our{" "}
+          <Link to="/terms-of-use" className="text-brand-600 hover:text-brand-700">
+            Terms of Use
+          </Link>{" "}
+          and{" "}
+          <Link to="/privacy-policy" className="text-brand-600 hover:text-brand-700">
+            Privacy Policy
+          </Link>
+          .
+        </p>
       </div>
     </div>
   );

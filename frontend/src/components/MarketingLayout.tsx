@@ -26,6 +26,14 @@ export function MarketingLayout() {
       <Outlet />
       <footer className="border-t border-border bg-surface py-8">
         <div className="mx-auto max-w-5xl px-4 text-center text-sm text-text-muted">
+          <nav className="mb-3 flex items-center justify-center gap-4">
+            <Link to="/privacy-policy" className="hover:text-text-secondary">
+              Privacy Policy
+            </Link>
+            <Link to="/terms-of-use" className="hover:text-text-secondary">
+              Terms of Use
+            </Link>
+          </nav>
           © {new Date().getFullYear()} goreact · {BRAND_DOMAIN}
         </div>
       </footer>
