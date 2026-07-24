@@ -15,7 +15,7 @@ async function ensureCsrf(): Promise<string> {
   if (csrfToken) {
     return csrfToken;
   }
-  const res = await fetch(apiURL("/api/auth/csrf-token"), {
+  const res = await fetch(apiURL("/auth/csrf-token"), {
     credentials: "include",
   });
   if (!res.ok) {
@@ -31,7 +31,7 @@ export function apiAppBase(): string {
 }
 
 export function googleSignInURL(next?: string): string {
-  const base = apiURL("/api/auth/google");
+  const base = "/auth/google";
   if (next && next.startsWith("/")) {
     return `${base}?next=${encodeURIComponent(next)}`;
   }
@@ -68,6 +68,13 @@ export async function apiGet(path: string): Promise<Response> {
 
 export function clearCsrfCache(): void {
   csrfToken = null;
+}
+
+export const API_UNAVAILABLE_MSG =
+  "Could not reach the Go API. Make sure the server is running.";
+
+export function isNetworkError(err: unknown): boolean {
+  return err instanceof TypeError;
 }
 
 export type ApiErrorBody = {

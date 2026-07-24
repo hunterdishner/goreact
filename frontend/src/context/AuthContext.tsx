@@ -14,6 +14,8 @@ export type AuthUser = {
   email: string;
   name?: string;
   picture?: string;
+  subscription_status?: string | null;
+  subscription_price_id?: string | null;
 };
 
 type AuthContextValue = {
@@ -36,24 +38,28 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true);
 
   const refresh = useCallback(async () => {
-    const res = await apiGet("/api/auth/status");
-    if (!res.ok) {
+    try {
+      const res = await apiGet("/auth/status");
+      if (!res.ok) {
+        setUser(null);
+        setSubscriptionStatus(null);
+        return;
+      }
+      const data = (await res.json()) as {
+        authenticated: boolean;
+        user?: AuthUser;
+      };
+      if (data.authenticated && data.user) {
+        setUser(data.user);
+        setSubscriptionStatus(data.user.subscription_status ?? null);
+        return;
+      }
       setUser(null);
       setSubscriptionStatus(null);
-      return;
+    } catch {
+      setUser(null);
+      setSubscriptionStatus(null);
     }
-    const data = (await res.json()) as {
-      authenticated: boolean;
-      user?: AuthUser;
-      subscription_status?: string;
-    };
-    if (data.authenticated && data.user) {
-      setUser(data.user);
-      setSubscriptionStatus(data.subscription_status ?? null);
-      return;
-    }
-    setUser(null);
-    setSubscriptionStatus(null);
   }, []);
 
   useEffect(() => {
@@ -61,10 +67,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [refresh]);
 
   const logout = useCallback(async () => {
-    await apiFetch("/api/auth/logout", { method: "POST" });
-    clearCsrfCache();
-    setUser(null);
-    setSubscriptionStatus(null);
+    try {
+      await apiFetch("/auth/logout", { method: "POST" });
+    } catch {
+      // Clear local state even when the API is unreachable.
+    } finally {
+      clearCsrfCache();
+      setUser(null);
+      setSubscriptionStatus(null);
+    }
   }, []);
 
   const hasSubscription =
