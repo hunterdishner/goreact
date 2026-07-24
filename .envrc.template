@@ -1,0 +1,46 @@
+export APP_PORT=9000
+export UI_PORT=5000
+export APP_BASE_URL="http://localhost:9000"
+export UI_BASE_URL="http://localhost:5000"
+export CORS_ORIGINS="http://localhost:5000,http://127.0.0.1:5000"
+
+export SESSION_SECRET="replace-with-a-random-32-plus-char-secret"
+export COOKIE_SECURE=false
+export ENABLE_HSTS=false
+
+# Google OAuth (Google Cloud Console → APIs & Services → Credentials → OAuth 2.0 Client)
+export GOOGLE_OAUTH_CLIENT_ID=""
+export GOOGLE_OAUTH_CLIENT_SECRET=""
+export GOOGLE_OAUTH_REDIRECT_URL="http://localhost:9000/auth/google/callback"
+
+# Resend (https://resend.com) — optional RESEND_FROM_EMAIL until you verify a domain
+export RESEND_API_KEY=""
+# export RESEND_FROM_EMAIL="goreact <noreply@goreact.com>"
+
+# Database configuration
+export DB_HOST=localhost
+export DB_PORT=5432
+export DB_USER=postgres
+export DB_PASSWORD=dev
+export DB_NAME=postgres
+export DB_SSLMODE=disable
+
+# Migration database credentials (admin user for DDL operations)
+# Leave blank locally to use DB_USER for migrations too.
+export MIGRATE_DB_USER=
+export MIGRATE_DB_PASSWORD=
+
+# Stripe configuration (https://dashboard.stripe.com/test/apikeys)
+export STRIPE_PUBLISHABLE_KEY=""
+export STRIPE_SECRET_KEY=""
+export STRIPE_WEBHOOK_SECRET=""
+export STRIPE_PRICE_ID=""
+# export STRIPE_PRICE_ID_YEARLY=""
+# export STRIPE_TRIAL_DAYS=0
+
+# Spaces — optional
+# export SPACES_ENDPOINT=""
+# export SPACES_REGION=""
+# export SPACES_BUCKET=""
+# export SPACES_ACCESS_KEY=""
+# export SPACES_SECRET_KEY=""

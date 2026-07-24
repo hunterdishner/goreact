@@ -24,8 +24,20 @@ profile.cov
 go.work
 go.work.sum
 
-# env file
+# Environment and deploy artifacts
 .env
+.envrc
+app.yaml
+
+# Frontend build output
+frontend/dist
+frontend/node_modules
+
+# Air live-reload
+tmp/
+
+# Git worktrees
+.worktrees/
 
 # Editor/IDE
 # .idea/
