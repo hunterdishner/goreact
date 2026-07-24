@@ -27,6 +27,7 @@ type Router struct {
 	emailWorkflows *services.EmailWorkflows
 	stripePrices   *stripePriceCache
 	spaces         *spaces.Client
+	uiDistDir      string
 }
 
 // New builds the chi router with health endpoints and baseline middleware.
@@ -34,6 +35,9 @@ func New(cfg *config.Config, dbConn *db.DB, emailWorkflows *services.EmailWorkfl
 	r := chi.NewRouter()
 
 	stripe.Key = cfg.StripeSecretKey
+
+	uiDistDir := detectUIBuildDir()
+	logUIBuildDir(uiDistDir)
 
 	router := &Router{
 		chiRouter:      r,
@@ -44,6 +48,7 @@ func New(cfg *config.Config, dbConn *db.DB, emailWorkflows *services.EmailWorkfl
 		emailWorkflows: emailWorkflows,
 		stripePrices:   newStripePriceCache(cfg, defaultStripePriceCacheTTL),
 		spaces:         sp,
+		uiDistDir:      uiDistDir,
 	}
 
 	r.Use(middleware.Logger)
@@ -88,6 +93,8 @@ func (r *Router) registerRoutes() {
 
 	r.chiRouter.Get("/stripe/config", r.handleStripeConfig)
 	r.chiRouter.Post("/stripe/webhook", r.handleStripeWebhook)
+
+	r.chiRouter.NotFound(r.handleNotFound)
 }
 
 // Handler returns the root HTTP handler.

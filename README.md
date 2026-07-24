@@ -45,6 +45,15 @@ overmind s                  # Procfile: migrate, frontend, api, stripe
 
 Default ports: API `9000`, UI `5000`.
 
+### Production-like local check
+
+Build the Vite app, then run the Go server. It serves `frontend/dist` with SPA fallback (deep links return `index.html`). API routes (`/api`, `/auth`, `/stripe`, `/healthz`, `/readyz`) are unchanged. If `frontend/dist` is missing, the server logs a warning and runs API-only.
+
+```bash
+cd frontend && npm run build && cd ..
+go run .
+```
+
 ## Environment
 
 Copy `.envrc.template` → `.envrc` for local dev (direnv). For DigitalOcean setup, also maintain a `.env` file — see `docs/DEPLOYMENT.md`.
