@@ -1,6 +1,6 @@
 # goreact frontend
 
-Vite + React + TypeScript app for [goreact](https://goreact.com) (GoReact brand).
+Vite + React + TypeScript app for goreact.
 
 ## Stack
 

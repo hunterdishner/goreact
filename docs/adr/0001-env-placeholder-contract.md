@@ -24,7 +24,7 @@ Use these literals everywhere a brand or domain stub is needed (README, email te
 |-------|-----|
 | `goreact` | Lowercase slug: repo/module hints, object prefixes, package names, CLI banners |
 | `GoReact` | Title case: user-facing product name in UI and email subjects |
-| `goreact.com` | Canonical apex domain for URLs and mailbox domains |
+| `example.com` | Placeholder (reserved) apex domain for URLs and mailbox domains |
 
 Do not introduce alternate spellings (e.g. `go-react`, `Go React`) in committed placeholders.
 
@@ -32,13 +32,13 @@ Do not introduce alternate spellings (e.g. `go-react`, `Go React`) in committed 
 
 | Address | Role |
 |---------|------|
-| `noreply@goreact.com` | **Default** transactional from-address (`RESEND_FROM_EMAIL`) — magic links, welcome mail |
-| `support@goreact.com` | Human support contact in footer/help copy; not the default sender |
+| `noreply@example.com` | **Default** transactional from-address (`RESEND_FROM_EMAIL`) — magic links, welcome mail |
+| `support@example.com` | Human support contact in footer/help copy; not the default sender |
 
 Recommended `RESEND_FROM_EMAIL` placeholder:
 
 ```text
-GoReact <noreply@goreact.com>
+GoReact <noreply@example.com>
 ```
 
 ### URL and callback shapes
@@ -51,7 +51,7 @@ All auth callbacks and magic-link targets are rooted at **`APP_BASE_URL`** (the 
 | Magic link request | `POST {APP_BASE_URL}/auth/magic-link` | — |
 | Magic link verify | `{APP_BASE_URL}/auth/magic-link/verify?token=…` | `http://localhost:9000/auth/magic-link/verify?token=…` |
 
-Production Google OAuth redirect in vendor consoles: `https://goreact.com/auth/google/callback` when API and UI share one host; otherwise use the deployed `APP_BASE_URL` value.
+Production Google OAuth redirect in vendor consoles: `https://example.com/auth/google/callback` when API and UI share one host; otherwise use the deployed `APP_BASE_URL` value.
 
 Other stable auth routes (no env suffix; same host as API): `/auth/csrf-token`, `/auth/status`, `/auth/logout`, `/auth/google` (start).
 
@@ -105,18 +105,18 @@ Names follow goangular's `config.Config` and `.env.example` unless noted. **Open
 
 | Setting | Local placeholder | Production placeholder |
 |---------|-------------------|------------------------|
-| `APP_BASE_URL` | `http://localhost:9000` | `https://goreact.com` (or App Platform URL until custom domain) |
-| `UI_BASE_URL` | `http://localhost:5000` | `https://goreact.com` when Go serves the SPA on the same host |
-| `GOOGLE_OAUTH_REDIRECT_URL` | `http://localhost:9000/auth/google/callback` | `https://goreact.com/auth/google/callback` |
-| `RESEND_FROM_EMAIL` | `GoReact <noreply@goreact.com>` | same domain after Resend domain verification |
+| `APP_BASE_URL` | `http://localhost:9000` | `https://example.com` (or App Platform URL until custom domain) |
+| `UI_BASE_URL` | `http://localhost:5000` | `https://example.com` when Go serves the SPA on the same host |
+| `GOOGLE_OAUTH_REDIRECT_URL` | `http://localhost:9000/auth/google/callback` | `https://example.com/auth/google/callback` |
+| `RESEND_FROM_EMAIL` | `GoReact <noreply@example.com>` | same domain after Resend domain verification |
 | `COOKIE_SECURE` / `ENABLE_HSTS` | `false` / `false` | `true` / `true` |
 
 Deploy tooling (`scripts/setup-deploy.mjs`, `.do/app.template.yaml`) may bind `APP_URL` / `__APP_URL_BIND__` to production URL; generated `app.yaml` and filled `.env` stay gitignored.
 
 ### Rebrand procedure
 
-1. Replace greppable brand tokens (`goreact`, `GoReact`, `goreact.com`) across the repo.
-2. Update `RESEND_FROM_EMAIL` and any visible `support@goreact.com` references.
+1. Replace greppable brand tokens (`goreact`, `GoReact`, `example.com`) across the repo.
+2. Update `RESEND_FROM_EMAIL` and any visible `support@example.com` references.
 3. Re-register OAuth redirect URIs and Stripe webhooks for the new domain.
 4. Rotate `SESSION_SECRET` and vendor API keys per environment; never commit real secrets.
 
