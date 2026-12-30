@@ -7,7 +7,7 @@
 
 ## Context
 
-sillplate uses Stripe Checkout and Customer Portal with monthly/yearly price IDs in environment variables (`STRIPE_PRICE_ID`, `STRIPE_PRICE_ID_YEARLY`). Checkout charges the amount attached to those IDs in Stripe; the UI must show the same live amounts so operators can swap IDs on deploy without editing React constants (the homebatchapp anti-pattern).
+sillplate uses Stripe Checkout and Customer Portal with monthly/yearly price IDs in environment variables (`STRIPE_PRICE_ID`, `STRIPE_PRICE_ID_YEARLY`). Checkout charges the amount attached to those IDs in Stripe; the UI must show the same live amounts so operators can swap IDs on deploy without editing React constants.
 
 The shell has two surfaces that display plan pricing:
 
@@ -52,7 +52,7 @@ Both live on **`/subscription`** only (solo: no `RequireOrgAdmin` gate).
 
 Marketing landing CTAs that lead to signup may link to `/login` or `/subscription` but do not start Checkout directly without authentication.
 
-Post-Checkout return and sync follow the goangular/simulatedmedia pattern (`/subscription?billing=success` + `POST /stripe/sync-subscription`).
+Post-Checkout return and sync follow the goangular pattern (`/subscription?billing=success` + `POST /stripe/sync-subscription`).
 
 ### Loading UX
 
@@ -82,7 +82,7 @@ Marketing paid CTAs (e.g. "Get started") follow the same rule: disable or route 
 
 ### Solo scope
 
-- `/subscription` is available to any authenticated user (drop simulatedmedia's `RequireOrgAdmin`).
+- `/subscription` is available to any authenticated user.
 - No seat count, invite-team, or org-tier messaging on billing UI.
 - Entitlements are per user; unpaid users are directed to `/subscription` (not `/workspace`).
 
@@ -110,4 +110,3 @@ Marketing paid CTAs (e.g. "Get started") follow the same rule: disable or route 
 ## References
 
 - `docs/wayfinder/research-stripe-price-from-api.md` — API shape, caching, failure matrix
-- `docs/wayfinder/research-simulatedmedia-frontend-shell.md` — `/subscription`, `BillingSection`, `PricingTable` marketing mode, solo routing
