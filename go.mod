@@ -1,4 +1,4 @@
-module github.com/hunterdishner/sillplate
+module github.com/hunterdishner/goreact
 
 go 1.26.5
 

@@ -3,7 +3,7 @@ package spaces
 import (
 	"testing"
 
-	"github.com/hunterdishner/sillplate/config"
+	"github.com/hunterdishner/goreact/config"
 )
 
 func TestConfiguredRequiresAllSpacesVars(t *testing.T) {

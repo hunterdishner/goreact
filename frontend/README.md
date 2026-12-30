@@ -1,6 +1,6 @@
-# Sillplate frontend
+# goreact frontend
 
-Vite + React + TypeScript app for Sillplate.
+Vite + React + TypeScript app for [goreact](https://goreact.com) (GoReact brand).
 
 ## Stack
 

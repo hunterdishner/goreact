@@ -5,9 +5,9 @@ import (
 	"fmt"
 	"log"
 
-	"github.com/hunterdishner/sillplate/app"
-	"github.com/hunterdishner/sillplate/config"
-	"github.com/hunterdishner/sillplate/db"
+	"github.com/hunterdishner/goreact/app"
+	"github.com/hunterdishner/goreact/config"
+	"github.com/hunterdishner/goreact/db"
 )
 
 func main() {
@@ -27,7 +27,7 @@ func main() {
 
 	application := app.New(cfg, dbConn)
 
-	fmt.Println("Starting sillplate API...")
+	fmt.Println("Starting goreact API...")
 	if err := application.Run(); err != nil {
 		log.Fatal(err)
 	}

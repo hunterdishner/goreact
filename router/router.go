@@ -10,14 +10,14 @@ import (
 	"github.com/go-chi/chi/v5"
 	"github.com/go-chi/chi/v5/middleware"
 	"github.com/go-chi/cors"
-	"github.com/hunterdishner/sillplate/config"
-	"github.com/hunterdishner/sillplate/db"
-	"github.com/hunterdishner/sillplate/services"
-	"github.com/hunterdishner/sillplate/services/spaces"
+	"github.com/hunterdishner/goreact/config"
+	"github.com/hunterdishner/goreact/db"
+	"github.com/hunterdishner/goreact/services"
+	"github.com/hunterdishner/goreact/services/spaces"
 	"github.com/stripe/stripe-go/v82"
 )
 
-// Router serves HTTP routes for sillplate.
+// Router serves HTTP routes for goreact.
 type Router struct {
 	chiRouter      *chi.Mux
 	port           string
@@ -106,7 +106,7 @@ func (r *Router) Handler() http.Handler {
 func (r *Router) Start() error {
 	go r.cleanupExpiredSessions()
 
-	fmt.Printf("sillplate API listening on :%s\n", r.port)
+	fmt.Printf("goreact API listening on :%s\n", r.port)
 	server := &http.Server{
 		Addr:              ":" + r.port,
 		Handler:           r.chiRouter,

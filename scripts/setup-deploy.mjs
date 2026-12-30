@@ -3,7 +3,7 @@
 /**
  * DigitalOcean App Platform setup wizard — stub.
  * Full interactive wizard (reads .env, writes app.yaml) lands in a follow-up PR.
- * Adapted from goangular; banner text updated for Go + React (sillplate).
+ * Adapted from goangular; banner text updated for Go + React (goreact).
  */
 
 console.log(`
@@ -11,7 +11,7 @@ console.log(`
 ║  DigitalOcean App Platform Deployment Setup       ║
 ╚════════════════════════════════════════════════════╝
 
-Go + React (sillplate / example.com) — setup-deploy stub.
+Go + React (goreact / goreact.com) — setup-deploy stub.
 
 This script will eventually:
   1. Read production values from .env

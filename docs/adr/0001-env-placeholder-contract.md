@@ -2,12 +2,12 @@
 
 **Status:** Accepted  
 **Date:** 2026-07-24  
-**Issue:** [hunterdishner/sillplate#6](https://github.com/hunterdishner/sillplate/issues/6)  
+**Issue:** [hunterdishner/goreact#6](https://github.com/hunterdishner/goreact/issues/6)  
 **Implements:** Greppable placeholder brand/domain strings and canonical environment variable names for the thin Go + React port (goangular-derived SaaS shell).
 
 ## Context
 
-sillplate is a curated port of the goangular SaaS boilerplate (auth, email, Stripe, Postgres, optional Spaces, deploy scaffolding) without product domain, Angular, or AI. Before application code lands, we need a single contract that answers:
+goreact is a curated port of the goangular SaaS boilerplate (auth, email, Stripe, Postgres, optional Spaces, deploy scaffolding) without product domain, Angular, or AI. Before application code lands, we need a single contract that answers:
 
 - Which **placeholder strings** (brand, domain, email, URLs) appear in templates, docs, and example config so a future rebrand is a reliable search-and-replace plus env edit.
 - Which **environment variable names** the app and deploy tooling use, aligned with goangular where possible.
@@ -22,23 +22,23 @@ Use these literals everywhere a brand or domain stub is needed (README, email te
 
 | Token | Use |
 |-------|-----|
-| `sillplate` | Lowercase slug: repo/module hints, object prefixes, package names, CLI banners |
-| `Sillplate` | Title case: user-facing product name in UI and email subjects |
-| `example.com` | Placeholder (reserved) apex domain for URLs and mailbox domains |
+| `goreact` | Lowercase slug: repo/module hints, object prefixes, package names, CLI banners |
+| `GoReact` | Title case: user-facing product name in UI and email subjects |
+| `goreact.com` | Canonical apex domain for URLs and mailbox domains |
 
-Do not introduce alternate spellings (e.g. `sill-plate`, `Sill Plate`) in committed placeholders.
+Do not introduce alternate spellings (e.g. `go-react`, `Go React`) in committed placeholders.
 
 ### Email from-address stubs
 
 | Address | Role |
 |---------|------|
-| `noreply@example.com` | **Default** transactional from-address (`RESEND_FROM_EMAIL`) — magic links, welcome mail |
-| `support@example.com` | Human support contact in footer/help copy; not the default sender |
+| `noreply@goreact.com` | **Default** transactional from-address (`RESEND_FROM_EMAIL`) — magic links, welcome mail |
+| `support@goreact.com` | Human support contact in footer/help copy; not the default sender |
 
 Recommended `RESEND_FROM_EMAIL` placeholder:
 
 ```text
-Sillplate <noreply@example.com>
+GoReact <noreply@goreact.com>
 ```
 
 ### URL and callback shapes
@@ -51,7 +51,7 @@ All auth callbacks and magic-link targets are rooted at **`APP_BASE_URL`** (the 
 | Magic link request | `POST {APP_BASE_URL}/auth/magic-link` | — |
 | Magic link verify | `{APP_BASE_URL}/auth/magic-link/verify?token=…` | `http://localhost:9000/auth/magic-link/verify?token=…` |
 
-Production Google OAuth redirect in vendor consoles: `https://example.com/auth/google/callback` when API and UI share one host; otherwise use the deployed `APP_BASE_URL` value.
+Production Google OAuth redirect in vendor consoles: `https://goreact.com/auth/google/callback` when API and UI share one host; otherwise use the deployed `APP_BASE_URL` value.
 
 Other stable auth routes (no env suffix; same host as API): `/auth/csrf-token`, `/auth/status`, `/auth/logout`, `/auth/google` (start).
 
@@ -59,7 +59,7 @@ Post-login redirects (UI, on `UI_BASE_URL`): `/dashboard`. Stripe Checkout succe
 
 ### Canonical environment variables
 
-Names follow goangular's `config.Config` and `.env.example` unless noted. **OpenRouter / AI variables are out of scope** and must not appear in sillplate templates or config.
+Names follow goangular's `config.Config` and `.env.example` unless noted. **OpenRouter / AI variables are out of scope** and must not appear in goreact templates or config.
 
 #### Required at boot (process exits if missing or invalid)
 
@@ -96,7 +96,7 @@ Names follow goangular's `config.Config` and `.env.example` unless noted. **Open
 | Stripe | `STRIPE_PUBLISHABLE_KEY`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_ID`, `STRIPE_PRICE_ID_YEARLY`, `STRIPE_TRIAL_DAYS` (default `0`) |
 | Spaces (S3-compatible) | `SPACES_ENDPOINT`, `SPACES_REGION`, `SPACES_BUCKET`, `SPACES_ACCESS_KEY`, `SPACES_SECRET_KEY`, `SPACES_OBJECT_PREFIX` (default `dev`), `SPACES_MAX_IMAGE_BYTES`, `SPACES_PRESIGN_PUT_MINUTES`, `SPACES_PRESIGN_GET_MINUTES` |
 
-#### Explicitly excluded (do not add to sillplate)
+#### Explicitly excluded (do not add to goreact)
 
 - `OPENROUTER_API_KEY`, `OPENROUTER_MODEL`, `OPENROUTER_HTTP_REFERER`, `OPENROUTER_APP_TITLE`
 - Any other AI/LLM provider keys
@@ -105,18 +105,18 @@ Names follow goangular's `config.Config` and `.env.example` unless noted. **Open
 
 | Setting | Local placeholder | Production placeholder |
 |---------|-------------------|------------------------|
-| `APP_BASE_URL` | `http://localhost:9000` | `https://example.com` (or App Platform URL until custom domain) |
-| `UI_BASE_URL` | `http://localhost:5000` | `https://example.com` when Go serves the SPA on the same host |
-| `GOOGLE_OAUTH_REDIRECT_URL` | `http://localhost:9000/auth/google/callback` | `https://example.com/auth/google/callback` |
-| `RESEND_FROM_EMAIL` | `Sillplate <noreply@example.com>` | same domain after Resend domain verification |
+| `APP_BASE_URL` | `http://localhost:9000` | `https://goreact.com` (or App Platform URL until custom domain) |
+| `UI_BASE_URL` | `http://localhost:5000` | `https://goreact.com` when Go serves the SPA on the same host |
+| `GOOGLE_OAUTH_REDIRECT_URL` | `http://localhost:9000/auth/google/callback` | `https://goreact.com/auth/google/callback` |
+| `RESEND_FROM_EMAIL` | `GoReact <noreply@goreact.com>` | same domain after Resend domain verification |
 | `COOKIE_SECURE` / `ENABLE_HSTS` | `false` / `false` | `true` / `true` |
 
 Deploy tooling (`scripts/setup-deploy.mjs`, `.do/app.template.yaml`) may bind `APP_URL` / `__APP_URL_BIND__` to production URL; generated `app.yaml` and filled `.env` stay gitignored.
 
 ### Rebrand procedure
 
-1. Replace greppable brand tokens (`sillplate`, `Sillplate`, `example.com`) across the repo.
-2. Update `RESEND_FROM_EMAIL` and any visible `support@example.com` references.
+1. Replace greppable brand tokens (`goreact`, `GoReact`, `goreact.com`) across the repo.
+2. Update `RESEND_FROM_EMAIL` and any visible `support@goreact.com` references.
 3. Re-register OAuth redirect URIs and Stripe webhooks for the new domain.
 4. Rotate `SESSION_SECRET` and vendor API keys per environment; never commit real secrets.
 

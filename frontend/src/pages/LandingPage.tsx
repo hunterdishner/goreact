@@ -13,7 +13,7 @@ export function LandingPage() {
           Welcome to {BRAND_NAME}
         </h1>
         <p className="mx-auto mt-4 max-w-2xl text-lg text-text-secondary">
-          A Go and React starter with sign-in, billing, and deployment already set up.
+          goreact application shell. Marketing polish and product features land in follow-up work.
         </p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <Link

@@ -2,12 +2,12 @@
 
 **Status:** Accepted  
 **Date:** 2026-07-24  
-**Issue:** [hunterdishner/sillplate#9](https://github.com/hunterdishner/sillplate/issues/9)  
+**Issue:** [hunterdishner/goreact#9](https://github.com/hunterdishner/goreact/issues/9)  
 **Related research:** `docs/wayfinder/research-stripe-price-from-api.md`
 
 ## Context
 
-sillplate uses Stripe Checkout and Customer Portal with monthly/yearly price IDs in environment variables (`STRIPE_PRICE_ID`, `STRIPE_PRICE_ID_YEARLY`). Checkout charges the amount attached to those IDs in Stripe; the UI must show the same live amounts so operators can swap IDs on deploy without editing React constants.
+goreact uses Stripe Checkout and Customer Portal with monthly/yearly price IDs in environment variables (`STRIPE_PRICE_ID`, `STRIPE_PRICE_ID_YEARLY`). Checkout charges the amount attached to those IDs in Stripe; the UI must show the same live amounts so operators can swap IDs on deploy without editing React constants.
 
 The shell has two surfaces that display plan pricing:
 

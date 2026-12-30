@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hunterdishner/sillplate/services/email"
+	"github.com/hunterdishner/goreact/services/email"
 	"github.com/jackc/pgx/v5"
 )
 

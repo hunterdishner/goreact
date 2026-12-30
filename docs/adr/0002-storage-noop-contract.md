@@ -2,14 +2,14 @@
 
 - **Status:** Accepted
 - **Date:** 2026-07-24
-- **Issue:** [hunterdishner/sillplate#8](https://github.com/hunterdishner/sillplate/issues/8)
+- **Issue:** [hunterdishner/goreact#8](https://github.com/hunterdishner/goreact/issues/8)
 - **Related:** [ADR 0001](0001-env-placeholder-contract.md) (env names), goangular optional Spaces pattern
 
 ## Context
 
-sillplate ports optional S3-compatible object storage (DigitalOcean Spaces) from goangular. Storage is a **stub capability**: routes and client helpers ship with the template, but production may run without any `SPACES_*` credentials. Boot must succeed; callers need a stable, machine-readable signal when storage is off.
+goreact ports optional S3-compatible object storage (DigitalOcean Spaces) from goangular. Storage is a **stub capability**: routes and client helpers ship with the template, but production may run without any `SPACES_*` credentials. Boot must succeed; callers need a stable, machine-readable signal when storage is off.
 
-goangular already uses a nil `*spaces.Client` when env is incomplete and returns **503** from storage handlers. sillplate keeps that shape but standardizes the JSON error body and startup logging. The React shell has **no storage demo UI** (API + typed client only); see wayfinder frontend research.
+goangular already uses a nil `*spaces.Client` when env is incomplete and returns **503** from storage handlers. goreact keeps that shape but standardizes the JSON error body and startup logging. The React shell has **no storage demo UI** (API + typed client only); see wayfinder frontend research.
 
 ## Decision
 
@@ -71,7 +71,7 @@ When all required `SPACES_*` vars are set and the client is non-nil, behavior fo
 
 ### Frontend / template scope
 
-- No storage upload UI, gallery, or demo page in the sillplate template.
+- No storage upload UI, gallery, or demo page in the goreact template.
 - A thin API client may expose `presignPut` / `getUrl` helpers for product code; the shell does not call them.
 
 ## Consequences

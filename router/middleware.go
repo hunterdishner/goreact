@@ -8,8 +8,8 @@ import (
 	"strings"
 
 	"github.com/gorilla/csrf"
-	"github.com/hunterdishner/sillplate/config"
-	"github.com/hunterdishner/sillplate/db"
+	"github.com/hunterdishner/goreact/config"
+	"github.com/hunterdishner/goreact/db"
 )
 
 type authenticatedUserContextKey struct{}

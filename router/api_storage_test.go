@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hunterdishner/sillplate/db"
+	"github.com/hunterdishner/goreact/db"
 )
 
 func TestStorageUnavailableWhenNotConfigured(t *testing.T) {

@@ -6,7 +6,7 @@
  */
 
 console.log(`
-sillplate deploy stub
+goreact deploy stub
 
 This script will eventually:
   1. Verify doctl is installed and authenticated
