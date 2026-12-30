@@ -11,7 +11,7 @@ console.log(`
 ║  DigitalOcean App Platform Deployment Setup       ║
 ╚════════════════════════════════════════════════════╝
 
-Go + React (goreact / goreact.com) — setup-deploy stub.
+Go + React (goreact / example.com) — setup-deploy stub.
 
 This script will eventually:
   1. Read production values from .env

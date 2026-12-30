@@ -15,7 +15,7 @@ export GOOGLE_OAUTH_REDIRECT_URL="http://localhost:9000/auth/google/callback"
 
 # Resend (https://resend.com) — optional RESEND_FROM_EMAIL until you verify a domain
 export RESEND_API_KEY=""
-# export RESEND_FROM_EMAIL="goreact <noreply@goreact.com>"
+# export RESEND_FROM_EMAIL="goreact <noreply@example.com>"
 
 # Database configuration
 export DB_HOST=localhost

@@ -1,6 +1,6 @@
 # goreact
 
-Thin Go + React SaaS starter for [goreact.com](https://goreact.com) (placeholder brand). Ships auth (Google OAuth + magic link), Stripe billing, PostgreSQL, optional object storage, and DigitalOcean App Platform deploy scaffolding.
+Thin Go + React SaaS starter. Ships auth (Google OAuth + magic link), Stripe billing, PostgreSQL, optional object storage, and DigitalOcean App Platform deploy scaffolding.
 
 ## Stack
 

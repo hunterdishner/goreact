@@ -11,7 +11,7 @@ goreact deploys as a single App Platform service: Go API plus built React static
 | Deploy runner | `scripts/deploy.mjs` |
 | Release workflow | `.github/workflows/deploy-digitalocean.yml` |
 
-The template builds the frontend, compiles the API and migrate binary, runs migrations on boot, then starts the server. `APP_BASE_URL`, `UI_BASE_URL`, and `CORS_ORIGINS` bind to the deployed origin (`__APP_URL_BIND__` in the template — e.g. `https://goreact.com` or the default `*.ondigitalocean.app` URL).
+The template builds the frontend, compiles the API and migrate binary, runs migrations on boot, then starts the server. `APP_BASE_URL`, `UI_BASE_URL`, and `CORS_ORIGINS` bind to the deployed origin (`__APP_URL_BIND__` in the template — e.g. `https://example.com` or the default `*.ondigitalocean.app` URL).
 
 ## First-time setup
 
@@ -78,7 +78,7 @@ Configure these in vendor consoles and copy values into `.env` / App Platform en
 ### Google OAuth
 
 - [ ] Create OAuth 2.0 client in [Google Cloud Console](https://console.cloud.google.com/apis/credentials)
-- [ ] Authorized redirect URI: `https://goreact.com/auth/google/callback` (or `https://<your-app>.ondigitalocean.app/auth/google/callback` until custom domain is live)
+- [ ] Authorized redirect URI: `https://example.com/auth/google/callback` (or `https://<your-app>.ondigitalocean.app/auth/google/callback` until custom domain is live)
 - [ ] `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET`
 - [ ] `GOOGLE_OAUTH_REDIRECT_URL` must match the registered redirect exactly
 
@@ -86,14 +86,14 @@ Configure these in vendor consoles and copy values into `.env` / App Platform en
 
 - [ ] API keys from [Stripe Dashboard](https://dashboard.stripe.com/apikeys): `STRIPE_PUBLISHABLE_KEY`, `STRIPE_SECRET_KEY`
 - [ ] Products/prices: `STRIPE_PRICE_ID`, optional `STRIPE_PRICE_ID_YEARLY`, optional `STRIPE_TRIAL_DAYS`
-- [ ] Webhook endpoint: `https://goreact.com/stripe/webhook` (or App Platform URL) → `STRIPE_WEBHOOK_SECRET`
+- [ ] Webhook endpoint: `https://example.com/stripe/webhook` (or App Platform URL) → `STRIPE_WEBHOOK_SECRET`
 - [ ] Subscribe to events needed for subscription sync (checkout and customer subscription lifecycle)
 
 ### Resend
 
 - [ ] API key from [Resend](https://resend.com/api-keys): `RESEND_API_KEY`
-- [ ] Verify sending domain for `goreact.com` (or your production domain)
-- [ ] `RESEND_FROM_EMAIL` e.g. `GoReact <noreply@goreact.com>` after domain verification
+- [ ] Verify sending domain for `example.com` (or your production domain)
+- [ ] `RESEND_FROM_EMAIL` e.g. `GoReact <noreply@example.com>` after domain verification
 
 ### Application
 
@@ -106,7 +106,7 @@ Configure these in vendor consoles and copy values into `.env` / App Platform en
 - [ ] Google sign-in completes with production redirect URI
 - [ ] Magic link email delivers from verified Resend domain
 - [ ] Stripe Checkout and Customer Portal work; webhook deliveries succeed in Stripe Dashboard
-- [ ] Custom domain `goreact.com` (or your domain) points to App Platform; `APP_BASE_URL` / `UI_BASE_URL` updated if needed
+- [ ] Custom domain `example.com` (or your domain) points to App Platform; `APP_BASE_URL` / `UI_BASE_URL` updated if needed
 
 ## Related ADRs
 
