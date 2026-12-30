@@ -5,7 +5,7 @@ import (
 	"html"
 	"strings"
 
-	"github.com/hunterdishner/goreact/services/email"
+	"github.com/hunterdishner/sillplate/services/email"
 )
 
 // EmailWorkflows provides business logic for transactional email.
@@ -22,7 +22,7 @@ func NewEmailWorkflows(emailService email.Service) *EmailWorkflows {
 
 // SendWelcomeEmail sends a welcome email to new users.
 func (ew *EmailWorkflows) SendWelcomeEmail(userEmail, userName, uiBaseURL string) error {
-	subject := "Welcome to GoReact"
+	subject := "Welcome to Sillplate"
 	escapedUserName := html.EscapeString(userName)
 	base := strings.TrimSuffix(strings.TrimSpace(uiBaseURL), "/")
 	escapedAppURL := html.EscapeString(base)
@@ -50,7 +50,7 @@ func (ew *EmailWorkflows) SendWelcomeEmail(userEmail, userName, uiBaseURL string
 
 // SendMagicLinkEmail sends a one-time login link.
 func (ew *EmailWorkflows) SendMagicLinkEmail(userEmail, verifyURL, uiBaseURL string) error {
-	subject := "Your GoReact login link"
+	subject := "Your Sillplate login link"
 	escapedURL := html.EscapeString(verifyURL)
 	_ = strings.TrimSpace(uiBaseURL)
 

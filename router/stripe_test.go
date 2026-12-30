@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/hunterdishner/goreact/config"
+	"github.com/hunterdishner/sillplate/config"
 	"github.com/stripe/stripe-go/v82"
 )
 
@@ -177,10 +177,10 @@ func TestHandleStripeConfigReturnsCatalog(t *testing.T) {
 
 	r := &Router{
 		config: &config.Config{
-			StripeSecretKey:       "sk_test",
-			StripePublishableKey:  "pk_test",
-			StripePriceID:         "price_monthly",
-			StripePriceIDYearly:   "price_yearly",
+			StripeSecretKey:      "sk_test",
+			StripePublishableKey: "pk_test",
+			StripePriceID:        "price_monthly",
+			StripePriceIDYearly:  "price_yearly",
 		},
 		stripePrices: cache,
 	}
@@ -194,9 +194,9 @@ func TestHandleStripeConfigReturnsCatalog(t *testing.T) {
 	}
 
 	var body struct {
-		PublishableKey string                    `json:"publishableKey"`
-		BillingOptions []string                  `json:"billingOptions"`
-		Prices         map[string]catalogPrice   `json:"prices"`
+		PublishableKey string                  `json:"publishableKey"`
+		BillingOptions []string                `json:"billingOptions"`
+		Prices         map[string]catalogPrice `json:"prices"`
 	}
 	if err := json.NewDecoder(rec.Body).Decode(&body); err != nil {
 		t.Fatalf("decode body: %v", err)

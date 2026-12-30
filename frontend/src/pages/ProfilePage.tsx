@@ -6,6 +6,7 @@ import {
   readApiError,
 } from "../lib/api";
 import type { AuthUser } from "../context/AuthContext";
+import { BRAND_NAME } from "../lib/brand";
 
 export function ProfilePage() {
   const [profile, setProfile] = useState<AuthUser | null>(null);
@@ -53,7 +54,7 @@ export function ProfilePage() {
     <div className="rounded-xl border border-border bg-surface p-6 shadow-sm">
       <h1 className="text-2xl font-semibold text-text">Profile</h1>
       <p className="mt-2 text-sm text-text-muted">
-        Account settings for your {profile?.email ? "GoReact" : "goreact"} account.
+        Account settings for your {BRAND_NAME} account.
       </p>
 
       {loading ? (

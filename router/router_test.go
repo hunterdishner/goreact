@@ -8,7 +8,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/hunterdishner/goreact/config"
+	"github.com/hunterdishner/sillplate/config"
 )
 
 type stubHealth struct {

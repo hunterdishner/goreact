@@ -9,7 +9,7 @@ import (
 	"github.com/sethvargo/go-envconfig"
 )
 
-// Config holds environment-driven settings for goreact.
+// Config holds environment-driven settings for sillplate.
 type Config struct {
 	AppPort     string `env:"APP_PORT,required"`
 	UIPort      string `env:"UI_PORT,required"`

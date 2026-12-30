@@ -14,7 +14,7 @@ import (
 	"github.com/aws/aws-sdk-go-v2/service/s3"
 	"github.com/google/uuid"
 
-	"github.com/hunterdishner/goreact/config"
+	"github.com/hunterdishner/sillplate/config"
 )
 
 var allowedImageContentTypes = map[string]string{

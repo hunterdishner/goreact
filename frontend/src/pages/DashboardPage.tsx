@@ -8,7 +8,7 @@ export function DashboardPage() {
     <div className="rounded-xl border border-border bg-surface p-6 shadow-sm">
       <h1 className="text-2xl font-semibold text-text">Dashboard</h1>
       <p className="mt-2 text-sm text-text-muted">
-        Authenticated home stub for goreact.
+        Authenticated home stub for sillplate.
       </p>
       {!hasSubscription ? (
         <p className="mt-4 rounded-md bg-amber-50 px-3 py-2 text-sm text-amber-900">

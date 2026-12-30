@@ -12,7 +12,7 @@ import (
 	"time"
 
 	"github.com/gorilla/csrf"
-	"github.com/hunterdishner/goreact/db"
+	"github.com/hunterdishner/sillplate/db"
 )
 
 const (

@@ -1,6 +1,6 @@
 # Architecture Decision Records
 
-ADRs document significant design choices for goreact.
+ADRs document significant design choices for sillplate.
 
 ## Index
 

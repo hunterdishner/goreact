@@ -12,7 +12,7 @@ import (
 
 // defaultResendFrom is Resend's shared onboarding sender (no verified domain required).
 // Override with RESEND_FROM_EMAIL after verifying your domain in Resend.
-const defaultResendFrom = "GoReact <onboarding@resend.dev>"
+const defaultResendFrom = "Sillplate <onboarding@resend.dev>"
 
 // ResendService sends email via the Resend HTTP API.
 type ResendService struct {

@@ -1,5 +1,5 @@
 import { Link, Outlet } from "react-router-dom";
-import { BRAND_DOMAIN } from "../lib/brand";
+import { BRAND_DOMAIN, BRAND_NAME } from "../lib/brand";
 import { BrandWordmark } from "./BrandWordmark";
 
 export function MarketingLayout() {
@@ -34,7 +34,7 @@ export function MarketingLayout() {
               Terms of Use
             </Link>
           </nav>
-          © {new Date().getFullYear()} goreact · {BRAND_DOMAIN}
+          © {new Date().getFullYear()} {BRAND_NAME} · {BRAND_DOMAIN}
         </div>
       </footer>
     </div>

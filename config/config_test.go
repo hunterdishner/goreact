@@ -14,8 +14,8 @@ func validConfig() *Config {
 		CORSOrigins:             "http://localhost:5000",
 		DBHost:                  "localhost",
 		DBPort:                  5432,
-		DBUser:                  "goreact",
-		DBName:                  "goreact",
+		DBUser:                  "sillplate",
+		DBName:                  "sillplate",
 		DBSSLMode:               "disable",
 		GoogleOAuthClientID:     "client-id",
 		GoogleOAuthClientSecret: "client-secret",
@@ -64,7 +64,7 @@ func TestCORSAllowedOriginsTrimsWhitespace(t *testing.T) {
 func TestDatabaseURLContainsDatabaseName(t *testing.T) {
 	cfg := validConfig()
 	url := cfg.DatabaseURL()
-	if !strings.Contains(url, "/goreact") {
+	if !strings.Contains(url, "/sillplate") {
 		t.Fatalf("expected database URL to contain database name, got %q", url)
 	}
 }

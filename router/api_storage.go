@@ -6,7 +6,7 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/hunterdishner/goreact/services/spaces"
+	"github.com/hunterdishner/sillplate/services/spaces"
 )
 
 type storagePresignBody struct {

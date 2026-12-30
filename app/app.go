@@ -3,15 +3,15 @@ package app
 import (
 	"log"
 
-	"github.com/hunterdishner/goreact/config"
-	"github.com/hunterdishner/goreact/db"
-	"github.com/hunterdishner/goreact/router"
-	"github.com/hunterdishner/goreact/services"
-	"github.com/hunterdishner/goreact/services/email"
-	"github.com/hunterdishner/goreact/services/spaces"
+	"github.com/hunterdishner/sillplate/config"
+	"github.com/hunterdishner/sillplate/db"
+	"github.com/hunterdishner/sillplate/router"
+	"github.com/hunterdishner/sillplate/services"
+	"github.com/hunterdishner/sillplate/services/email"
+	"github.com/hunterdishner/sillplate/services/spaces"
 )
 
-// App holds wired dependencies for the goreact API server.
+// App holds wired dependencies for the sillplate API server.
 type App struct {
 	Config         *config.Config
 	DB             *db.DB

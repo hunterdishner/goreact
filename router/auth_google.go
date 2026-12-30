@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hunterdishner/goreact/services/email"
+	"github.com/hunterdishner/sillplate/services/email"
 	"golang.org/x/oauth2"
 	"golang.org/x/oauth2/google"
 )
