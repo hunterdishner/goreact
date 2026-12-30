@@ -65,14 +65,16 @@ go run .
 - **Local dev:** copy `.envrc.template` → `.envrc`, fill values, then `direnv allow`.
 - **Placeholder names:** `.env.example`
 - **Boot contract:** [docs/ENV.md](docs/ENV.md) and [ADR 0001](docs/adr/0001-env-placeholder-contract.md)
-- **Production deploy:** maintain a `.env` for `scripts/setup-deploy.mjs` — see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)
+- **Production deploy:** see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)
 
 ## Deploy
 
 ```bash
-node scripts/setup-deploy.mjs   # reads .env, writes gitignored app.yaml from .do/app.template.yaml
-node scripts/deploy.mjs         # doctl apps create or apps update
+# fill in .do/app.template.yaml and save it as app.yaml (gitignored), then:
+doctl apps create --spec app.yaml
 ```
+
+`scripts/setup-deploy.mjs` and `scripts/deploy.mjs` are placeholders that will automate these steps; for now they only print what they will do.
 
 Publishing a GitHub release triggers [.github/workflows/deploy-digitalocean.yml](.github/workflows/deploy-digitalocean.yml) (requires `DIGITALOCEAN_ACCESS_TOKEN` and `DIGITALOCEAN_APP_NAME`).
 

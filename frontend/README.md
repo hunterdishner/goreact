@@ -14,8 +14,8 @@ Vite + React + TypeScript app for [goreact](https://goreact.com) (GoReact brand)
 |-------|---------|
 | `/` | Marketing landing (logged out) |
 | `/login` | Google OAuth + magic link shell |
-| `/profile` | Account settings stub |
-| `/subscription` | Stripe billing stub (ADR 0003 pricing placeholders) |
+| `/profile` | Account settings |
+| `/subscription` | Stripe billing (amounts from the Stripe API, see ADR 0003) |
 | `/dashboard` | Authenticated home stub |
 
 ## Dev
@@ -45,4 +45,4 @@ Output goes to `frontend/dist`. In production the Go server serves the built sta
 - `src/context/AuthContext.tsx` — session bootstrap via `GET /api/auth/status`
 - `src/lib/api.ts` — same-origin fetches with `credentials: "include"` and CSRF on mutating requests
 
-Auth and Stripe flows are stubbed until the backend auth/billing issues land.
+Sign-in and Stripe billing call the Go API.

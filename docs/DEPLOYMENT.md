@@ -15,6 +15,8 @@ The template builds the frontend, compiles the API and migrate binary, runs migr
 
 ## First-time setup
 
+> `scripts/setup-deploy.mjs` and `scripts/deploy.mjs` are placeholders and only print their planned steps. Until they are implemented, fill in `.do/app.template.yaml` by hand, save it as `app.yaml`, and run `doctl apps create --spec app.yaml`.
+
 1. Install [doctl](https://docs.digitalocean.com/reference/doctl/) and authenticate (`doctl auth init`).
 2. Create a managed PostgreSQL database in DigitalOcean (or use an existing cluster).
 3. Copy `.env.example` → `.env` and fill production values (see [vendor secrets](#vendor-secrets-checklist) below). Never commit `.env`.
